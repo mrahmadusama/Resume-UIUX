@@ -17,7 +17,6 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
-\usepackage{tabularx}
 \input{glyphtounicode}
 
 
@@ -59,9 +58,21 @@
 
 % Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
+% Write real space characters into the PDF; by default pdfTeX only leaves visual gaps
+\pdfinterwordspaceon
 
 %-------------------------
 % Custom commands
+
+% Left/right aligned line. Plain text rather than a table, with a real space
+% between both sides, so ATS parsers don't glue them ("TechlogixLahore").
+\newcommand{\resumeRow}[2]{%
+  \makebox[0.97\textwidth]{\strut#1\pdffakespace\hfill#2}%
+}
+
+% Separator with real spaces around it
+\newcommand{\resumeSep}{\pdffakespace{} $|$\pdffakespace{} }
+
 \newcommand{\resumeItem}[1]{
   \item\small{
     {#1 \vspace{-2pt}}
@@ -70,29 +81,25 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \parbox[t]{0.97\textwidth}{%
+      \resumeRow{\textbf{#1}}{#2} \\
+      \resumeRow{\textit{\small#3}}{\textit{\small #4}}%
+    }\vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
     \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
+    \resumeRow{\textit{\small#1}}{\textit{\small #2}}\vspace{-7pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \resumeRow{{\small#1}}{#2}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$\pdffakespace}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
@@ -108,8 +115,8 @@
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Muhammad Ahmad Usama} \\ \vspace{1pt}
-    \small +923028565399 $|$ \href{mailto:ahmedusama723@gmail.com}{\underline{ahmedusama723@gmail.com}} $|$
-    \href{https://linkedin.com/in/mrahmadusama}{\underline{linkedin.com/in/mrahmadusama}} $|$
+    \small +923028565399\resumeSep \href{mailto:ahmedusama723@gmail.com}{\underline{ahmedusama723@gmail.com}}\resumeSep
+    \href{https://linkedin.com/in/mrahmadusama}{\underline{linkedin.com/in/mrahmadusama}}\resumeSep
     \href{https://mrahmadusama.com/}{\underline{mrahmadusama.com}}
 \end{center}
 
@@ -159,12 +166,12 @@
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Personal Portfolio Website} $|$ \emph{Claude Code, Cursor, Next.js, React, Tailwind CSS}}{2025}
+          {\textbf{Personal Portfolio Website}\resumeSep \emph{Claude Code, Cursor, Next.js, React, Tailwind CSS}}{2025}
           \resumeItemListStart
             \resumeItem{Designed and built a responsive portfolio from scratch with AI-assisted development, taking it from prompt to a live, production site without a handoff.}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{SECP -- eZfile} $|$ \emph{UX Research, Service Design, Design Thinking, Figma}}{2023 -- 2025}
+          {\textbf{SECP -- eZfile}\resumeSep \emph{UX Research, Service Design, Design Thinking, Figma}}{2023 -- 2025}
           \resumeItemListStart
             \resumeItem{Digital platform for the Securities and Exchange Commission of Pakistan to digitize regulatory filing for businesses nationwide.}
             \resumeItem{Designed an interface that simplifies submitting legal and financial documents, improving the accuracy and efficiency of filings under strict regulatory requirements.}
@@ -200,11 +207,11 @@
 \section{Certifications}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{User Experience (UX): The Ultimate Guide to Usability and UX} $|$ \emph{Udemy}}{Nov 2023}
+          {\textbf{User Experience (UX): The Ultimate Guide to Usability and UX}\resumeSep \emph{Udemy}}{Nov 2023}
       \resumeProjectHeading
-          {\textbf{Start the UX Design Process: Empathize, Define, and Ideate} $|$ \emph{Google Career Certificates}}{May 2023}
+          {\textbf{Start the UX Design Process: Empathize, Define, and Ideate}\resumeSep \emph{Google Career Certificates}}{May 2023}
       \resumeProjectHeading
-          {\textbf{Foundations of User Experience (UX) Design} $|$ \emph{Google Career Certificates}}{Jan 2023}
+          {\textbf{Foundations of User Experience (UX) Design}\resumeSep \emph{Google Career Certificates}}{Jan 2023}
     \resumeSubHeadingListEnd
 
 
@@ -212,7 +219,7 @@
 \section{Workshops}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Design Thinking Workshops, Phases 1B \& 2A} -- SECP eZfile Digital Transformation}{Feb 2023, May 2024}
+          {\textbf{Design Thinking Workshops, Phases 1B \& 2A}\pdffakespace{} -- SECP eZfile Digital Transformation}{Feb 2023, May 2024}
           \resumeItemListStart
             \resumeItem{Co-facilitated with SECP, Ernst \& Young (EY), and Techlogix.}
           \resumeItemListEnd
